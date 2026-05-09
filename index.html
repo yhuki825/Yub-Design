@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yub Designは、個人事業主・中小企業のWebマーケティングを支援するデータドリブンな戦略パートナーです。">
+  <title>Yub Design | Web Marketing Partner</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-ink: #101828;
+      --color-muted: #667085;
+      --color-soft: #f6f8fb;
+      --color-line: rgba(16, 24, 40, 0.10);
+      --color-blue: #2563eb;
+      --color-blue-deep: #153e90;
+      --color-cyan: #06b6d4;
+      --color-white: #ffffff;
+      --color-navy: #071733;
+      --shadow-sm: 0 12px 32px rgba(16, 24, 40, 0.08);
+      --shadow-md: 0 24px 70px rgba(16, 24, 40, 0.14);
+      --radius-md: 22px;
+      --radius-lg: 34px;
+      --max-width: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--color-ink);
+      font-family: "Inter", "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.8;
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), transparent 32rem),
+        linear-gradient(180deg, #ffffff 0%, #f7f9fc 48%, #ffffff 100%);
+      letter-spacing: 0.02em;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      width: min(calc(100% - 40px), var(--max-width));
+      height: 78px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.28rem;
+      letter-spacing: -0.04em;
+      color: var(--color-navy);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--color-blue), var(--color-cyan));
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 7px;
+      border: 2px solid rgba(255, 255, 255, 0.82);
+    }
+
+    .brand span {
+      color: var(--color-blue);
+    }
+
+    .global-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: #344054;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .global-nav a {
+      position: relative;
+      transition: color 0.24s ease;
+    }
+
+    .global-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-blue), var(--color-cyan));
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.24s ease;
+    }
+
+    .global-nav a:hover {
+      color: var(--color-blue);
+    }
+
+    .global-nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .section {
+      padding: 110px 20px;
+    }
+
+    .container {
+      width: min(100%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 132px 20px 92px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      right: -140px;
+      top: 128px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.22), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(360px, 0.8fr);
+      gap: 64px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--color-blue-deep);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--color-blue), var(--color-cyan));
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    .hero-title {
+      margin-bottom: 26px;
+      color: var(--color-navy);
+      font-size: clamp(2rem, 6vw, 5rem);
+      line-height: 1.04;
+      letter-spacing: -0.075em;
+      font-weight: 800;
+    }
+
+    .hero-title .accent {
+      display: inline-block;
+      background: linear-gradient(100deg, var(--color-blue) 8%, var(--color-cyan) 92%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 600px;
+      margin-bottom: 34px;
+      color: #475467;
+      font-size: clamp(1rem, 1.7vw, 1.18rem);
+      line-height: 2.05;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .button-primary,
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+    }
+
+    .button-primary {
+      color: var(--color-white);
+      background: linear-gradient(135deg, var(--color-blue), var(--color-cyan));
+      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.30);
+    }
+
+    .button-secondary {
+      color: #1d2939;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--color-line);
+    }
+
+    .button-primary:hover,
+    .button-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 570px;
+      border-radius: var(--radius-lg);
+      background: var(--color-navy);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 570px;
+      object-fit: cover;
+      opacity: 0.92;
+      filter: saturate(0.92) contrast(1.05);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7, 23, 51, 0.02), rgba(7, 23, 51, 0.56)),
+        linear-gradient(135deg, rgba(37, 99, 235, 0.26), rgba(6, 182, 212, 0.04));
+    }
+
+    .floating-panel {
+      position: absolute;
+      left: -28px;
+      bottom: 34px;
+      z-index: 2;
+      width: min(320px, calc(100% - 34px));
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      border-radius: 24px;
+      color: var(--color-white);
+      background: rgba(7, 23, 51, 0.72);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 22px 52px rgba(7, 23, 51, 0.28);
+    }
+
+    .floating-panel strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+      line-height: 1.5;
+    }
+
+    .floating-panel span {
+      display: block;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 44px;
+    }
+
+    .stat-item {
+      padding: 18px;
+      border: 1px solid var(--color-line);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.68);
+      box-shadow: 0 10px 24px rgba(16, 24, 40, 0.04);
+    }
+
+    .stat-item strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--color-navy);
+      font-size: 1.42rem;
+      line-height: 1.3;
+      letter-spacing: -0.04em;
+    }
+
+    .stat-item span {
+      color: var(--color-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .section-head {
+      max-width: 780px;
+      margin-bottom: 54px;
+    }
+
+    .section-head.center {
+      margin-right: auto;
+      margin-left: auto;
+      text-align: center;
+    }
+
+    .section-title {
+      margin-bottom: 18px;
+      color: var(--color-navy);
+      font-size: clamp(2rem, 4vw, 3.24rem);
+      line-height: 1.22;
+      letter-spacing: -0.055em;
+      font-weight: 800;
+    }
+
+    .section-lead {
+      margin-bottom: 0;
+      color: #475467;
+      font-size: 1.04rem;
+      line-height: 2.05;
+    }
+
+    .about-panel {
+      padding: clamp(34px, 6vw, 64px);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-panel::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -92px;
+      bottom: -110px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(6, 182, 212, 0.16));
+    }
+
+    .about-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .about-catch {
+      margin: 0;
+      color: var(--color-navy);
+      font-size: clamp(1.74rem, 3vw, 2.5rem);
+      line-height: 1.35;
+      letter-spacing: -0.05em;
+      font-weight: 800;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      min-height: 310px;
+      padding: 30px;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      box-shadow: 0 18px 44px rgba(16, 24, 40, 0.055);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(37, 99, 235, 0.28);
+      box-shadow: 0 24px 64px rgba(37, 99, 235, 0.13);
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: var(--color-blue);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.10), rgba(6, 182, 212, 0.12));
+    }
+
+    .service-card h3 {
+      margin-bottom: 14px;
+      color: var(--color-navy);
+      font-size: 1.22rem;
+      line-height: 1.45;
+      letter-spacing: -0.03em;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--color-muted);
+      font-size: 0.94rem;
+      line-height: 1.9;
+    }
+
+    .dark-section {
+      padding: 120px 20px;
+      color: var(--color-white);
+      background:
+        radial-gradient(circle at 14% 20%, rgba(37, 99, 235, 0.32), transparent 28rem),
+        radial-gradient(circle at 86% 70%, rgba(6, 182, 212, 0.20), transparent 30rem),
+        #071733;
+      overflow: hidden;
+    }
+
+    .strength-grid {
+      display: grid;
+      grid-template-columns: minmax(360px, 0.95fr) 1.05fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .strength-image {
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.32);
+    }
+
+    .strength-image img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.08);
+      transition: filter 0.6s ease, transform 0.6s ease;
+    }
+
+    .strength-image:hover img {
+      filter: grayscale(0%) contrast(1.04);
+      transform: scale(1.04);
+    }
+
+    .dark-section .eyebrow,
+    .dark-section .section-title {
+      color: var(--color-white);
+    }
+
+    .dark-section .eyebrow::before {
+      background: linear-gradient(90deg, #7dd3fc, var(--color-cyan));
+    }
+
+    .strength-list {
+      display: grid;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .strength-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 18px;
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(14px);
+    }
+
+    .strength-number {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      color: #bdefff;
+      background: rgba(255, 255, 255, 0.10);
+      font-weight: 800;
+    }
+
+    .strength-item h3 {
+      margin-bottom: 8px;
+      color: #ffffff;
+      font-size: 1.18rem;
+      line-height: 1.5;
+    }
+
+    .strength-item p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 0.95rem;
+      line-height: 1.9;
+    }
+
+    .profile-card {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 46px;
+      padding: clamp(34px, 6vw, 62px);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #ffffff 0%, #f5f9ff 100%);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .profile-name {
+      margin-bottom: 4px;
+      color: var(--color-navy);
+      font-size: clamp(2rem, 3vw, 2.72rem);
+      line-height: 1.25;
+      letter-spacing: -0.055em;
+      font-weight: 800;
+    }
+
+    .profile-en {
+      margin-bottom: 28px;
+      color: var(--color-blue);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .profile-meta {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: #475467;
+      font-weight: 700;
+    }
+
+    .profile-meta li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .meta-icon {
+      width: 22px;
+      height: 22px;
+      color: var(--color-blue);
+      flex: 0 0 auto;
+      margin-top: 3px;
+    }
+
+    .message-box {
+      padding-left: 42px;
+      border-left: 1px solid rgba(16, 24, 40, 0.12);
+    }
+
+    .message-box h3 {
+      margin-bottom: 16px;
+      color: var(--color-navy);
+      font-size: 1.34rem;
+      line-height: 1.5;
+    }
+
+    .message-box p {
+      margin-bottom: 0;
+      color: #475467;
+      line-height: 2.08;
+    }
+
+    .info-section {
+      padding: 104px 20px;
+      border-top: 1px solid rgba(16, 24, 40, 0.08);
+      background: #ffffff;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 44px;
+      align-items: stretch;
+    }
+
+    .company-card,
+    .map-card {
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      box-shadow: 0 16px 42px rgba(16, 24, 40, 0.06);
+      overflow: hidden;
+    }
+
+    .company-card {
+      padding: 38px;
+    }
+
+    .company-card .brand {
+      margin-bottom: 30px;
+    }
+
+    .company-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+    }
+
+    .company-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 22px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(16, 24, 40, 0.08);
+    }
+
+    .company-row dt {
+      color: var(--color-navy);
+      font-weight: 800;
+    }
+
+    .company-row dd {
+      margin: 0;
+      color: #475467;
+    }
+
+    .map-card {
+      min-height: 390px;
+      position: relative;
+    }
+
+    .map-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      object-fit: cover;
+      filter: saturate(0.9) contrast(1.02);
+    }
+
+    .map-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(7, 23, 51, 0.36), rgba(37, 99, 235, 0.30));
+    }
+
+    .map-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      color: var(--color-navy);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 18px 40px rgba(7, 23, 51, 0.22);
+      font-weight: 800;
+    }
+
+    .site-footer {
+      padding: 34px 20px;
+      color: rgba(255, 255, 255, 0.58);
+      background: #071733;
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .desktop-break {
+      display: block;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .strength-grid,
+      .profile-card,
+      .info-grid,
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      .hero-card img,
+      .strength-image,
+      .strength-image img {
+        min-height: 440px;
+        height: 440px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .message-box {
+        padding-left: 0;
+        border-left: 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner {
+        width: min(calc(100% - 28px), var(--max-width));
+        height: 68px;
+      }
+
+      .global-nav {
+        display: none;
+      }
+
+      .section,
+      .dark-section,
+      .info-section {
+        padding: 78px 16px;
+      }
+
+      .hero {
+        padding: 106px 16px 72px;
+      }
+
+      .hero-grid {
+        gap: 38px;
+      }
+
+      .hero-title {
+        letter-spacing: -0.06em;
+      }
+
+      .desktop-break {
+        display: none;
+      }
+
+      .button-primary,
+      .button-secondary {
+        width: 100%;
+      }
+
+      .stat-list,
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      .hero-card img,
+      .strength-image,
+      .strength-image img {
+        min-height: 360px;
+        height: 360px;
+      }
+
+      .floating-panel {
+        left: 17px;
+        bottom: 17px;
+        padding: 18px;
+      }
+
+      .service-card {
+        min-height: auto;
+      }
+
+      .profile-card,
+      .company-card {
+        padding: 28px;
+      }
+
+      .strength-item {
+        grid-template-columns: 1fr;
+      }
+
+      .company-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Yub Design トップへ戻る">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Yub <span>Design</span>
+      </a>
+      <nav class="global-nav" aria-label="主要ナビゲーション">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#strengths">Strengths</a>
+        <a href="#profile">Profile</a>
+        <a href="#info">Info</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Web Marketing Partner</p>
+          <h1 id="hero-title" class="hero-title">
+            データの力で、<span class="desktop-break"></span>
+            <span class="accent">事業に確かな躍進を</span>
+          </h1>
+          <p class="hero-copy">
+            Yub Designは、Webマーケティングを通じて個人事業主・企業の価値を最大化し、成果につながる導線と継続的な改善の仕組みを設計するパートナーです。
+          </p>
+          <div class="button-row" aria-label="ページ内リンク">
+            <a class="button-primary" href="#services">サービスを見る</a>
+            <a class="button-secondary" href="#strengths">選ばれる理由</a>
+          </div>
+          <div class="stat-list" aria-label="支援領域">
+            <div class="stat-item">
+              <strong>SEO</strong>
+              <span>検索流入の改善</span>
+            </div>
+            <div class="stat-item">
+              <strong>Ads</strong>
+              <span>広告効果の最適化</span>
+            </div>
+            <div class="stat-item">
+              <strong>SNS</strong>
+              <span>接点づくりの強化</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;q=80&amp;w=1400" alt="マーケティングデータを分析しているノートパソコンの画面">
+          </div>
+          <div class="floating-panel" aria-label="Yub Designの特徴">
+            <strong>戦略から実行、改善まで一気通貫でサポート。</strong>
+            <span>アクセス解析・広告データ・競合調査をもとに、事業規模に合った現実的な施策へ落とし込みます。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-panel">
+          <div class="about-content">
+            <div>
+              <p class="eyebrow">About</p>
+              <h2 id="about-title" class="about-catch">「売れる仕組み」を、<br>見た目だけで終わらせない</h2>
+            </div>
+            <p class="section-lead">
+              ただWebサイトを運用するのではなく、ビジネスの課題を根本から理解し、ターゲットに響く戦略を構築します。SEO、広告運用、SNS、コンテンツ制作を最適に組み合わせ、認知から問い合わせ、再訪までの流れを成果へつながる形に整えます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title" class="section-title">事業を加速させる4つのアプローチ</h2>
+          <p class="section-lead">単発の施策ではなく、目的に合わせて組み合わせることで、<br>継続的に成果を積み上げるWebマーケティングを実現します。</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            </div>
+            <h3>SEO対策</h3>
+            <p>検索意図を深く分析し、良質なトラフィックを継続的に生み出す内部・外部対策を行います。</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3Z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
+            </div>
+            <h3>Web広告運用</h3>
+            <p>リスティング広告からSNS広告まで、顧客獲得単価を最適化し、投資対効果の最大化を目指します。</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+            </div>
+            <h3>SNSマーケティング</h3>
+            <p>ブランドのファンを増やし、エンゲージメントを高めるための戦略立案と運用支援を行います。</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+            </div>
+            <h3>戦略コンサルティング</h3>
+            <p>競合調査・市場分析に基づき、事業全体のデジタル活用を成功に導くロードマップを策定します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="strengths" class="dark-section" aria-labelledby="strengths-title">
+      <div class="container strength-grid">
+        <div class="strength-image">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;q=80&amp;w=1400" alt="チームでWeb戦略を話し合っている様子">
+        </div>
+        <div>
+          <p class="eyebrow">Strengths</p>
+          <h2 id="strengths-title" class="section-title">Yub Designが選ばれる<br>3つの理由</h2>
+          <ul class="strength-list">
+            <li class="strength-item">
+              <span class="strength-number">01</span>
+              <div>
+                <h3>徹底的なデータドリブン</h3>
+                <p>直感に頼らず、アクセス解析や行動データに基づいた論理的な改善提案を行います。</p>
+              </div>
+            </li>
+            <li class="strength-item">
+              <span class="strength-number">02</span>
+              <div>
+                <h3>一気通貫のサポート</h3>
+                <p>戦略立案から実行、効果測定まで。窓口が一つだからこそ、スピーディーかつ一貫した施策が可能です。</p>
+              </div>
+            </li>
+            <li class="strength-item">
+              <span class="strength-number">03</span>
+              <div>
+                <h3>事業に合わせた提案</h3>
+                <p>テンプレート的な手法ではなく、業種・規模・目標に合わせた独自の戦術へ落とし込みます。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="profile" class="section" aria-labelledby="profile-title">
+      <div class="container">
+        <article class="profile-card">
+          <div>
+            <p class="eyebrow">Representative</p>
+            <h2 id="profile-title" class="profile-name">鈴木 雄登</h2>
+            <p class="profile-en">Yuto Suzuki</p>
+            <ul class="profile-meta">
+              <li>
+                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
+                <span>Webマーケター / 戦略プランナー</span>
+              </li>
+              <li>
+                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>東京都品川区西五反田</span>
+              </li>
+            </ul>
+          </div>
+          <div class="message-box">
+            <h3>メッセージ</h3>
+            <p>
+              現代のビジネスにおいて、Webマーケティングは単なる集客手段ではなく、企業や個人事業の成長を支える重要なインフラです。デジタルという広大な海の中で、お客様のブランドが正しい目的地に辿り着けるよう、確かな「羅針盤」となることを目指しています。「何から始めればいいかわからない」という段階から、共に歩んでいければ幸いです。
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="info" class="info-section" aria-labelledby="info-title">
+      <div class="container info-grid">
+        <div class="company-card">
+          <a class="brand" href="#top" aria-label="Yub Design トップへ戻る">
+            <span class="brand-mark" aria-hidden="true"></span>
+            Yub <span>Design</span>
+          </a>
+          <h2 id="info-title" class="section-title">事業情報</h2>
+          <dl class="company-list">
+            <div class="company-row">
+              <dt>屋号</dt>
+              <dd>Yub Design</dd>
+            </div>
+            <div class="company-row">
+              <dt>代表</dt>
+              <dd>鈴木 雄登</dd>
+            </div>
+            <div class="company-row">
+              <dt>所在地</dt>
+              <dd>〒141-0031<br>東京都品川区西五反田</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="map-card" aria-label="所在地イメージ">
+          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&amp;fit=crop&amp;q=80&amp;w=1400" alt="都市の地図を俯瞰したイメージ">
+          <div class="map-overlay">
+            <div class="map-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Shinagawa, Tokyo
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Yub Design. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
